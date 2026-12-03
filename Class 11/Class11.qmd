@@ -1,0 +1,503 @@
+---
+title: "Class11: Protein Structure Prediction with AlphaFold"
+author: "Carlos Arreola(Tss-200322184)"
+format: pdf
+---
+# Backround 
+Three AlphaFold2 prediction were run which were HIV-PR Monomer, HIV-PR Dimer, and My Find a Gene (CRY1). This will be useful to make diagnostic plot that can be use to interpret results and reliability.
+
+# 1. HIV-PR Monomer 
+
+## Read the AF models
+```{r}
+results_pr <- "HIVPr_94b5b_0" 
+
+```
+
+```{r}
+pdb_files <- list.files(path=results_pr,
+                        pattern="*.pdb",
+                        full.names = TRUE)
+
+basename(pdb_files)
+
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit=TRUE, exefile="msa")
+pdbs
+
+```
+
+## RMSD 
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+```
+
+## RMSF
+
+```{r}
+pdb <- read.pdb("1hsg")
+```
+
+```{r}
+core <- core.find(pdbs)
+
+```
+
+```{r}
+core.inds <- print(core, vol=0.5)
+
+```
+
+```{r}
+xyz <- pdbfit(pdbs, core.inds, outpath="corefit_structures")
+
+```
+
+```{r}
+rf <- rmsf(xyz)
+
+plotb3(rf, sse=pdb)
+```
+
+## Residue Conservation 
+
+```{r}
+aln_file <- list.files(path=results_pr,
+                       pattern=".a3m$",
+                        full.names = TRUE)
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+
+```
+
+```{r}
+dim(aln$ali)
+
+```
+```{r}
+sim <- conserv(aln)
+```
+
+```{r}
+plotb3(sim[1:99], sse=trim.pdb(pdb, chain="A"),
+       ylab="Conservation Score")
+```
+
+```{r}
+con <- consensus(aln, cutoff = 0.9)
+con$seq
+```
+
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+occ <- vec2resno(c(sim[1:99]), m1.pdb$atom$resno)
+write.pdb(m1.pdb, o=occ, file="m1_conserv.pdb")
+```
+
+
+## AF Scores
+
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2, sse=pdb, ylab = "pLDDT")
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+```
+
+```{r}
+library(jsonlite)
+
+pae_files <- list.files(path=results_pr,
+                        pattern=".*model.*\\.json",
+                        full.names = TRUE)
+```
+
+```{r}
+pae1 <- read_json(pae_files[1],simplifyVector = TRUE)
+pae5 <- read_json(pae_files[5],simplifyVector = TRUE)
+
+attributes(pae1)
+```
+
+```{r}
+pae1$max_pae
+
+```
+
+```{r}
+pae5$max_pae
+
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)")
+```
+
+```{r}
+plot.dmat(pae5$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+# 2. HIV-PR Dimer
+
+## Read the AF models
+```{r}
+results_dir <- "HIVPrDimer_23119" 
+
+```
+
+```{r}
+pdb_files <- list.files(path=results_dir,
+                        pattern="*.pdb",
+                        full.names = TRUE)
+
+basename(pdb_files)
+
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit=TRUE, exefile="msa")
+pdbs
+
+```
+
+## RMSD 
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+```
+
+## RMSF
+
+```{r}
+pdb <- read.pdb("1hsg")
+```
+
+```{r}
+core <- core.find(pdbs)
+
+```
+
+```{r}
+core.inds <- print(core, vol=0.5)
+
+```
+
+```{r}
+xyz <- pdbfit(pdbs, core.inds, outpath="corefit_structures")
+
+```
+
+```{r}
+rf <- rmsf(xyz)
+
+plotb3(rf, sse=pdb)
+abline(v=100, col="gray", ylab="RMSF")
+```
+
+## Residue Conservation 
+
+```{r}
+aln_file <- list.files(path=results_dir,
+                       pattern=".a3m$",
+                        full.names = TRUE)
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+
+```
+
+```{r}
+dim(aln$ali)
+
+```
+```{r}
+sim <- conserv(aln)
+```
+
+```{r}
+plotb3(sim[1:99], sse=trim.pdb(pdb, chain="A"),
+       ylab="Conservation Score")
+```
+
+```{r}
+con <- consensus(aln, cutoff = 0.9)
+con$seq
+```
+
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+occ <- vec2resno(c(sim[1:99], sim[1:99]), m1.pdb$atom$resno)
+write.pdb(m1.pdb, o=occ, file="m1_conserv.pdb")
+```
+
+
+## AF Scores
+
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2, sse=pdb, ylab = "pLDDT")
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+```
+
+```{r}
+library(jsonlite)
+
+pae_files <- list.files(path=results_dir,
+                        pattern=".*model.*\\.json",
+                        full.names = TRUE)
+```
+
+```{r}
+pae1 <- read_json(pae_files[1],simplifyVector = TRUE)
+pae5 <- read_json(pae_files[5],simplifyVector = TRUE)
+
+attributes(pae1)
+```
+
+```{r}
+pae1$max_pae
+
+```
+
+```{r}
+pae5$max_pae
+
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)")
+```
+
+```{r}
+plot.dmat(pae5$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+
+# 3. My Find a Gene (CRY1)
+
+## Read the AF models
+```{r}
+results_cr <- "FindAGene_CRY1_d3ff1" 
+
+```
+
+```{r}
+pdb_files <- list.files(path=results_cr,
+                        pattern="*.pdb",
+                        full.names = TRUE)
+
+basename(pdb_files)
+
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit=TRUE, exefile="msa")
+pdbs
+
+```
+
+## RMSD 
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+```
+
+## RMSF
+
+```{r}
+pdb <- read.pdb("1hsg")
+```
+
+```{r}
+core <- core.find(pdbs)
+
+```
+
+```{r}
+core.inds <- print(core, vol=0.5)
+
+```
+
+```{r}
+xyz <- pdbfit(pdbs, core.inds, outpath="corefit_structures")
+
+```
+
+```{r}
+rf <- rmsf(xyz)
+
+plotb3(rf, sse=pdb)
+```
+
+## Residue Conservation 
+
+```{r}
+aln_file <- list.files(path=results_cr,
+                       pattern=".a3m$",
+                        full.names = TRUE)
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+
+```
+
+```{r}
+dim(aln$ali)
+
+```
+```{r}
+sim <- conserv(aln)
+```
+
+```{r}
+plotb3(sim[1:217],
+       ylab="Conservation Score")
+```
+
+```{r}
+con <- consensus(aln, cutoff = 0.7)
+con$seq
+```
+
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+occ <- vec2resno(sim[1:217], m1.pdb$atom$resno)
+write.pdb(m1.pdb, o=occ, file="m1_conserv.pdb")
+```
+
+
+## AF Scores
+
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2, sse=pdb, ylab = "pLDDT")
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+
+```
+
+```{r}
+library(jsonlite)
+
+pae_files <- list.files(path=results_cr,
+                        pattern=".*model.*\\.json",
+                        full.names = TRUE)
+```
+
+```{r}
+pae1 <- read_json(pae_files[1],simplifyVector = TRUE)
+pae5 <- read_json(pae_files[5],simplifyVector = TRUE)
+
+attributes(pae1)
+```
+
+```{r}
+pae1$max_pae
+
+```
+
+```{r}
+pae5$max_pae
+
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)")
+```
+
+```{r}
+plot.dmat(pae5$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+
+```{r}
+plot.dmat(pae1$pae, 
+          xlab="Residue Position (i)",
+          ylab="Residue Position (j)",
+          grid.col = "black",
+          zlim=c(0,30))
+```
+
+```{r}
+txt <- readLines(aln_file[1])
+txt <- ifelse(startsWith(txt, ">"), txt, gsub("[a-z]", "", txt))
+writeLines(txt, "msa_clean.fasta")
+
+aln2 <- read.fasta("msa_clean.fasta")
+dim(aln2$ali)        # columns should now be 217
+sim2 <- conserv(aln2)
+plotb3(sim2[1:217], ylab = "Conservation Score")
+```
+```{r}
+sel <- which(sim2[1:217] >= 0.5)
+length(sel)
+paste(sel, collapse = ",")
+```
+
