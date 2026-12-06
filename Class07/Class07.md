@@ -18,8 +18,8 @@ can use the `rnorm()` function:
 rnorm(10)
 ```
 
-     [1] -0.81689279  1.04267812  0.65867898 -0.05113725  0.07294479  0.16097189
-     [7] -0.97454825 -0.49568359 -1.93795648 -0.11683555
+     [1]  1.70297792  0.79103150  0.10638391 -1.46172095  0.23556430 -0.35946186
+     [7]  1.26259530  0.42854341  0.40914478 -0.03182257
 
 ``` r
 hist(rnorm(10000))
@@ -51,16 +51,16 @@ k
 
     Cluster means:
               x         y
-    1 -3.050843  3.001660
-    2  3.001660 -3.050843
+    1 -3.138385  3.388673
+    2  3.388673 -3.138385
 
     Clustering vector:
      [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2
     [39] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
 
     Within cluster sum of squares by cluster:
-    [1] 69.5326 69.5326
-     (between_SS / total_SS =  88.8 %)
+    [1] 47.87331 47.87331
+     (between_SS / total_SS =  93.0 %)
 
     Available components:
 
@@ -97,8 +97,8 @@ kn
 ```
 
               x         y
-    1 -3.050843  3.001660
-    2  3.001660 -3.050843
+    1 -3.138385  3.388673
+    2  3.388673 -3.138385
 
 > Q. Make a results figure of uour data with points colored by cluster
 > along with cluster centers?
@@ -216,8 +216,8 @@ You can use either `h=` or `k=` arguments to `cutree()`
 cutree(hc, k = 4)
 ```
 
-     [1] 1 2 1 2 2 2 2 1 1 1 2 1 1 1 1 2 1 2 1 1 1 1 1 1 1 2 2 2 1 2 3 4 3 3 3 4 4 4
-    [39] 4 4 4 4 3 4 3 4 4 4 4 3 4 4 4 3 3 3 3 4 3 4
+     [1] 1 2 1 2 2 2 1 2 2 2 2 1 2 1 2 1 2 2 1 2 2 1 2 1 1 2 2 2 1 2 3 4 3 3 3 4 4 3
+    [39] 4 3 3 4 3 3 4 3 4 3 4 3 3 3 3 4 3 3 3 4 3 4
 
 > Q. Make a plot of inpuyt data `x` with your clusters from `hclust()`
 > (i.e colored by cluster membership from cutting the tree)?

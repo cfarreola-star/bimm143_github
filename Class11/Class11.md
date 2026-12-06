@@ -406,7 +406,7 @@ pdb <- read.pdb("1hsg")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpC5YnTC/1hsg.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpF1ywqi/1hsg.pdb exists.
     Skipping download
 
 ``` r
@@ -808,7 +808,7 @@ pdb <- read.pdb("1hsg")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpC5YnTC/1hsg.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpF1ywqi/1hsg.pdb exists.
     Skipping download
 
 ``` r

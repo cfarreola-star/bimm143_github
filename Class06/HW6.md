@@ -77,7 +77,7 @@ s1 <- read.pdb("4AKE")  # kinase with drug
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpoyxWdH/4AKE.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmprEO4Lr/4AKE.pdb exists.
     Skipping download
 
 > **Q2**. What does the trim.pdb() function do?
@@ -145,7 +145,7 @@ generate_graph("4AKE")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpoyxWdH/4AKE.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmprEO4Lr/4AKE.pdb exists.
     Skipping download
 
 ![](HW6_files/figure-commonmark/unnamed-chunk-6-1.png)
@@ -157,7 +157,7 @@ generate_graph("1AKE")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpoyxWdH/1AKE.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmprEO4Lr/1AKE.pdb exists.
     Skipping download
 
        PDB has ALT records, taking A only, rm.alt=TRUE
@@ -171,7 +171,7 @@ generate_graph("1E4Y")
       Note: Accessing on-line PDB file
 
     Warning in get.pdb(file, path = tempdir(), verbose = FALSE):
-    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmpoyxWdH/1E4Y.pdb exists.
+    /var/folders/54/79z7h58j4jb3_4xl_76b4zzm0000gn/T//RtmprEO4Lr/1E4Y.pdb exists.
     Skipping download
 
 ![](HW6_files/figure-commonmark/unnamed-chunk-6-3.png)
